@@ -93,6 +93,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const header = document.querySelector(".header");
     const navMenu = document.getElementById("nav-menu");
     const navToggle = document.getElementById("nav-toggle");
+    const navBackdrop = document.getElementById("nav-backdrop");
     const navLinksList = document.querySelectorAll(".nav-link");
 
     const handleHeaderScroll = () => {
@@ -107,19 +108,27 @@ document.addEventListener("DOMContentLoaded", () => {
     window.addEventListener("scroll", handleHeaderScroll);
     handleHeaderScroll();
 
+    const closeNavDrawer = () => {
+        if (navMenu) navMenu.classList.remove("open");
+        if (navToggle) navToggle.classList.remove("open");
+        if (navBackdrop) navBackdrop.classList.remove("open");
+        document.body.style.overflow = "";
+    };
+
     if (navToggle && navMenu) {
         navToggle.addEventListener("click", () => {
             const isOpen = navMenu.classList.toggle("open");
             navToggle.classList.toggle("open");
+            if (navBackdrop) navBackdrop.classList.toggle("open", isOpen);
             document.body.style.overflow = isOpen ? "hidden" : "";
         });
 
+        if (navBackdrop) {
+            navBackdrop.addEventListener("click", closeNavDrawer);
+        }
+
         navLinksList.forEach(link => {
-            link.addEventListener("click", () => {
-                navMenu.classList.remove("open");
-                navToggle.classList.remove("open");
-                document.body.style.overflow = "";
-            });
+            link.addEventListener("click", closeNavDrawer);
         });
     }
 
