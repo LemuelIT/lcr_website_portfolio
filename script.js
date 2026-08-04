@@ -346,4 +346,89 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         }, { passive: true });
     });
+
+    // 7. Stacked System Projects Carousel & Video Player Synchronization
+    const stackedCards = document.querySelectorAll(".stacked-card");
+    const prevBtn = document.getElementById("project-prev");
+    const nextBtn = document.getElementById("project-next");
+    const dots = document.querySelectorAll(".carousel-dot");
+    const iframe = document.getElementById("featured-video-iframe");
+    const activeVideoTitle = document.getElementById("active-video-title");
+
+    let activeProjectIdx = 0;
+    const totalProjects = stackedCards.length;
+
+    const updateProjectsCarousel = (newIndex) => {
+        if (totalProjects === 0) return;
+
+        // Circular index calculation
+        activeProjectIdx = (newIndex + totalProjects) % totalProjects;
+
+        stackedCards.forEach((card, idx) => {
+            card.classList.remove("active", "next", "prev");
+
+            const diff = (idx - activeProjectIdx + totalProjects) % totalProjects;
+
+            if (diff === 0) {
+                card.classList.add("active");
+
+                // Sync YouTube iframe video source & active title
+                const videoSrc = card.getAttribute("data-video-src");
+                const cardHeading = card.querySelector("h3");
+                const projectTitle = cardHeading ? cardHeading.textContent.trim() : "Featured Project";
+
+                if (iframe && videoSrc && iframe.src !== videoSrc) {
+                    iframe.src = videoSrc;
+                }
+
+                if (activeVideoTitle) {
+                    activeVideoTitle.textContent = `${projectTitle} - Showcase Demo`;
+                }
+            } else if (diff === 1) {
+                card.classList.add("next");
+            } else {
+                card.classList.add("prev");
+            }
+        });
+
+        // Sync carousel dot indicators
+        dots.forEach((dot, idx) => {
+            if (idx === activeProjectIdx) {
+                dot.classList.add("active");
+            } else {
+                dot.classList.remove("active");
+            }
+        });
+    };
+
+    if (prevBtn) {
+        prevBtn.addEventListener("click", () => {
+            updateProjectsCarousel(activeProjectIdx - 1);
+        });
+    }
+
+    if (nextBtn) {
+        nextBtn.addEventListener("click", () => {
+            updateProjectsCarousel(activeProjectIdx + 1);
+        });
+    }
+
+    // Direct card click interaction
+    stackedCards.forEach((card, idx) => {
+        card.addEventListener("click", (e) => {
+            // Prevent link click inside card from changing carousel unless card is not active
+            if (e.target.closest("a")) return;
+            
+            if (idx !== activeProjectIdx) {
+                updateProjectsCarousel(idx);
+            }
+        });
+    });
+
+    // Carousel dot navigation click
+    dots.forEach((dot, idx) => {
+        dot.addEventListener("click", () => {
+            updateProjectsCarousel(idx);
+        });
+    });
 });
