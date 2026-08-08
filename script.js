@@ -418,7 +418,7 @@ document.addEventListener("DOMContentLoaded", () => {
         card.addEventListener("click", (e) => {
             // Prevent link click inside card from changing carousel unless card is not active
             if (e.target.closest("a")) return;
-            
+
             if (idx !== activeProjectIdx) {
                 updateProjectsCarousel(idx);
             }
