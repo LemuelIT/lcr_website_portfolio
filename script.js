@@ -347,88 +347,48 @@ document.addEventListener("DOMContentLoaded", () => {
         }, { passive: true });
     });
 
-    // 7. Stacked System Projects Carousel & Video Player Synchronization
-    const stackedCards = document.querySelectorAll(".stacked-card");
-    const prevBtn = document.getElementById("project-prev");
-    const nextBtn = document.getElementById("project-next");
-    const dots = document.querySelectorAll(".carousel-dot");
-    const iframe = document.getElementById("featured-video-iframe");
-    const activeVideoTitle = document.getElementById("active-video-title");
+    // 7. System Projects Filter Controller
+    const projectsFilterBar = document.querySelector(".projects-filter-bar");
+    if (projectsFilterBar) {
+        const filterTabs = document.querySelectorAll(".filter-tab");
+        const showcaseCards = document.querySelectorAll(".project-showcase-card");
 
-    let activeProjectIdx = 0;
-    const totalProjects = stackedCards.length;
-
-    const updateProjectsCarousel = (newIndex) => {
-        if (totalProjects === 0) return;
-
-        // Circular index calculation
-        activeProjectIdx = (newIndex + totalProjects) % totalProjects;
-
-        stackedCards.forEach((card, idx) => {
-            card.classList.remove("active", "next", "prev");
-
-            const diff = (idx - activeProjectIdx + totalProjects) % totalProjects;
-
-            if (diff === 0) {
-                card.classList.add("active");
-
-                // Sync YouTube iframe video source & active title
-                const videoSrc = card.getAttribute("data-video-src");
-                const cardHeading = card.querySelector("h3");
-                const projectTitle = cardHeading ? cardHeading.textContent.trim() : "Featured Project";
-
-                if (iframe && videoSrc && iframe.src !== videoSrc) {
-                    iframe.src = videoSrc;
+        const applyProjectFilter = (filterValue) => {
+            showcaseCards.forEach((card) => {
+                const cardCat = card.getAttribute("data-category");
+                if (filterValue === "all" || cardCat === filterValue) {
+                    card.style.display = "flex";
+                    card.style.opacity = "1";
+                    card.style.transform = "translateY(0)";
+                } else {
+                    card.style.display = "none";
                 }
+            });
+        };
 
-                if (activeVideoTitle) {
-                    activeVideoTitle.textContent = `${projectTitle} - Showcase Demo`;
-                }
-            } else if (diff === 1) {
-                card.classList.add("next");
-            } else {
-                card.classList.add("prev");
-            }
+        filterTabs.forEach((tab) => {
+            tab.addEventListener("click", () => {
+                filterTabs.forEach((t) => t.classList.remove("active"));
+                tab.classList.add("active");
+
+                const filterValue = tab.getAttribute("data-filter");
+                applyProjectFilter(filterValue);
+            });
         });
 
-        // Sync carousel dot indicators
-        dots.forEach((dot, idx) => {
-            if (idx === activeProjectIdx) {
-                dot.classList.add("active");
-            } else {
-                dot.classList.remove("active");
-            }
-        });
-    };
-
-    if (prevBtn) {
-        prevBtn.addEventListener("click", () => {
-            updateProjectsCarousel(activeProjectIdx - 1);
-        });
+        // Initial filter run on page load
+        const activeTab = document.querySelector(".filter-tab.active");
+        if (activeTab) {
+            applyProjectFilter(activeTab.getAttribute("data-filter"));
+        }
     }
 
-    if (nextBtn) {
-        nextBtn.addEventListener("click", () => {
-            updateProjectsCarousel(activeProjectIdx + 1);
+    // 8. View All Projects Navigation Handler
+    const viewAllBtn = document.getElementById("view-all-projects-btn");
+    if (viewAllBtn) {
+        viewAllBtn.addEventListener("click", (e) => {
+            e.preventDefault();
+            window.location.href = "projects.html";
         });
     }
-
-    // Direct card click interaction
-    stackedCards.forEach((card, idx) => {
-        card.addEventListener("click", (e) => {
-            // Prevent link click inside card from changing carousel unless card is not active
-            if (e.target.closest("a")) return;
-
-            if (idx !== activeProjectIdx) {
-                updateProjectsCarousel(idx);
-            }
-        });
-    });
-
-    // Carousel dot navigation click
-    dots.forEach((dot, idx) => {
-        dot.addEventListener("click", () => {
-            updateProjectsCarousel(idx);
-        });
-    });
 });
