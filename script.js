@@ -391,4 +391,150 @@ document.addEventListener("DOMContentLoaded", () => {
             window.location.href = "projects.html";
         });
     }
+
+    // 9. Card Slideshow Controller (UI/UX Designs Showcase)
+    const initCardSlideshows = () => {
+        const slideshows = document.querySelectorAll(".slideshow-container");
+        slideshows.forEach(container => {
+            const slides = container.querySelectorAll(".slide");
+            const dots = container.querySelectorAll(".dot");
+            const prevBtn = container.querySelector(".slide-prev");
+            const nextBtn = container.querySelector(".slide-next");
+            
+            if (slides.length === 0) return;
+            
+            let currentIndex = 0;
+            
+            const showSlide = (index) => {
+                if (index >= slides.length) currentIndex = 0;
+                else if (index < 0) currentIndex = slides.length - 1;
+                else currentIndex = index;
+                
+                slides.forEach((slide, i) => {
+                    slide.classList.toggle("active", i === currentIndex);
+                });
+                
+                dots.forEach((dot, i) => {
+                    dot.classList.toggle("active", i === currentIndex);
+                });
+            };
+            
+            if (prevBtn) {
+                prevBtn.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    showSlide(currentIndex - 1);
+                });
+            }
+            
+            if (nextBtn) {
+                nextBtn.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    showSlide(currentIndex + 1);
+                });
+            }
+            
+            dots.forEach((dot, index) => {
+                dot.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    showSlide(index);
+                });
+            });
+            
+            // Auto advance slides every 5 seconds
+            let timer = setInterval(() => showSlide(currentIndex + 1), 5000);
+            
+            // Pause auto rotation on hover
+            container.addEventListener("mouseenter", () => clearInterval(timer));
+            container.addEventListener("mouseleave", () => {
+                timer = setInterval(() => showSlide(currentIndex + 1), 5000);
+            });
+        });
+    };
+    initCardSlideshows();
+
+    // 10. Lightbox Modal Controller (Designs & Cinematic Videos Popup)
+    const initLightboxModal = () => {
+        const modal = document.getElementById("portfolio-lightbox-modal");
+        if (!modal) return;
+
+        const modalBody = modal.querySelector(".lightbox-body");
+        const closeBtn = modal.querySelector(".lightbox-close-btn");
+        const overlay = modal.querySelector(".lightbox-overlay");
+
+        const openLightbox = (type, source, altText = "") => {
+            modalBody.innerHTML = "";
+            
+            if (type === "image") {
+                const imgContainer = document.createElement("div");
+                imgContainer.className = "lightbox-image-container";
+                imgContainer.innerHTML = `<img src="${source}" alt="${altText}" />`;
+                modalBody.appendChild(imgContainer);
+            } else if (type === "video") {
+                const videoContainer = document.createElement("div");
+                videoContainer.className = "lightbox-video-container";
+                const embedUrl = source.includes("?") ? `${source}&autoplay=1` : `${source}?autoplay=1`;
+                videoContainer.innerHTML = `
+                    <iframe src="${embedUrl}" title="YouTube video player" frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                            allowfullscreen></iframe>
+                `;
+                modalBody.appendChild(videoContainer);
+            }
+
+            modal.classList.add("active");
+            document.body.style.overflow = "hidden";
+        };
+
+        const closeLightbox = () => {
+            modal.classList.remove("active");
+            document.body.style.overflow = "";
+            setTimeout(() => {
+                modalBody.innerHTML = "";
+            }, 300);
+        };
+
+        if (closeBtn) closeBtn.addEventListener("click", closeLightbox);
+        if (overlay) overlay.addEventListener("click", closeLightbox);
+        window.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && modal.classList.contains("active")) {
+                closeLightbox();
+            }
+        });
+
+        // Trigger binding for video card covers (works on both home and subpage)
+        const videoCovers = document.querySelectorAll(".project-card-video-cover");
+        videoCovers.forEach(cover => {
+            cover.addEventListener("click", (e) => {
+                const videoUrl = cover.getAttribute("data-video-url");
+                openLightbox("video", videoUrl);
+            });
+        });
+
+        // Trigger binding for JCSGO Event Poster image click
+        const posterCard = document.querySelector(".project-showcase-card[data-category='design']");
+        if (posterCard) {
+            const posterImg = posterCard.querySelector(".project-card-image img");
+            if (posterImg && !posterImg.closest(".slideshow-container")) {
+                posterImg.style.cursor = "pointer";
+                posterImg.addEventListener("click", () => {
+                    const src = posterImg.getAttribute("src");
+                    const alt = posterImg.getAttribute("alt") || "Design Asset";
+                    openLightbox("image", src, alt);
+                });
+            }
+        }
+
+        // Trigger binding for UI/UX slideshow slide link clicks
+        const slideLinks = document.querySelectorAll(".slideshow-container .slide a");
+        slideLinks.forEach(link => {
+            link.addEventListener("click", (e) => {
+                e.preventDefault();
+                const src = link.getAttribute("href");
+                const img = link.querySelector("img");
+                const alt = img ? img.getAttribute("alt") : "UI/UX Design Detail";
+                openLightbox("image", src, alt);
+            });
+        });
+    };
+    initLightboxModal();
 });
