@@ -392,6 +392,10 @@ main {
 .content {
     max-width: 1240px;
     width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 24px;
+    padding-right: 24px;
     z-index: 11;
 }
 
@@ -1059,7 +1063,7 @@ p {
 /* 3-Column Showcase Grid */
 .projects-grid-showcase {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
     gap: 28px;
     width: 100%;
     margin-bottom: 44px;
@@ -1200,6 +1204,8 @@ p {
 .project-card-footer {
     margin-top: auto;
     padding-top: 8px;
+    display: flex;
+    justify-content: flex-end;
 }
 
 .view-project-link {
@@ -1209,21 +1215,12 @@ p {
     color: var(--accent-cyan);
     font-size: 0.92rem;
     font-weight: 700;
-    text-decoration: none;
+    text-decoration: underline;
     transition: all 0.3s ease;
-}
-
-.view-project-link i {
-    font-size: 0.85rem;
-    transition: transform 0.25s ease;
 }
 
 .view-project-link:hover {
     color: #ffffff;
-}
-
-.view-project-link:hover i {
-    transform: translateX(5px);
 }
 
 /* Card Image Slideshow Styles */
@@ -1363,11 +1360,11 @@ p {
 .lightbox-content-wrapper {
     position: relative;
     width: 100%;
-    max-width: 900px;
-    background: rgba(5, 30, 29, 0.85);
+    max-width: 1250px; /* Wider container so video maintains full large size with side info */
+    background: rgba(5, 30, 29, 0.9);
     border: 1.5px solid rgba(111, 215, 192, 0.35);
     box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(111, 215, 192, 0.2);
-    border-radius: 24px;
+    border-radius: 8px; /* Lesser circular edge */
     overflow: hidden;
     z-index: 10;
     transform: scale(0.9);
@@ -1431,18 +1428,33 @@ p {
 .lightbox-image-container img {
     max-width: 100%;
     max-height: 75vh;
-    border-radius: 12px;
+    border-radius: 4px; /* Lesser circular edge */
     object-fit: contain;
     box-shadow: 0 10px 30px rgba(0,0,0,0.5);
     border: 1px solid rgba(111, 215, 192, 0.15);
 }
 
-/* Lightbox Video Mode */
-.lightbox-video-container {
+/* Lightbox Video Mode (2-column layout) */
+.lightbox-video-wrapper {
+    display: flex;
+    flex-direction: row;
     width: 100%;
+    gap: 28px;
+    padding: 24px;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.lightbox-video-container {
+    flex: 62;
     aspect-ratio: 16 / 9;
     background: #000;
     position: relative;
+    border-radius: 6px;
+    overflow: hidden;
+    min-width: 0;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(111, 215, 192, 0.15);
 }
 
 .lightbox-video-container iframe {
@@ -1452,6 +1464,92 @@ p {
     width: 100%;
     height: 100%;
     border: none;
+}
+
+.lightbox-video-info {
+    flex: 38;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: var(--text-light);
+    box-sizing: border-box;
+}
+
+.lightbox-video-info .video-modal-title {
+    font-size: 1.65rem;
+    color: var(--text-light);
+    margin-bottom: 12px;
+    font-family: 'Syne', sans-serif;
+    line-height: 1.25;
+}
+
+.lightbox-video-info .video-modal-desc {
+    color: var(--text-gray);
+    font-size: 0.92rem;
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+.lightbox-video-info .video-modal-section {
+    margin-bottom: 12px;
+}
+
+.lightbox-video-info .video-modal-subtitle {
+    color: var(--text-light);
+    font-size: 0.92rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.lightbox-video-info .video-modal-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.lightbox-video-info .video-modal-list li {
+    position: relative;
+    padding-left: 14px;
+    color: #a3c9c1;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin-bottom: 3px;
+}
+
+.lightbox-video-info .video-modal-list li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: var(--accent-cyan);
+}
+
+.lightbox-video-info .video-modal-meta {
+    margin-top: 10px;
+    margin-bottom: 12px;
+    font-size: 0.88rem;
+    color: var(--text-gray);
+    border-top: 1px solid rgba(111, 215, 192, 0.15);
+    padding-top: 10px;
+}
+
+.lightbox-video-info .video-modal-meta p {
+    margin-bottom: 4px;
+    font-size: 0.88rem;
+    line-height: 1.4;
+}
+
+.lightbox-video-info .video-modal-meta strong {
+    color: var(--text-light);
+}
+
+@media (max-width: 900px) {
+    .lightbox-video-wrapper {
+        flex-direction: column;
+        padding: 16px;
+    }
+    .lightbox-video-container {
+        width: 100%;
+    }
 }
 
 /* Video Play Card Cover Overlay */
@@ -2841,5 +2939,188 @@ p {
     .contact-detail-card .detail-content {
         margin-left: 0;
         text-align: center;
+    }
+}
+
+/* --- Project Detail Modal --- */
+.project-detail-modal {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+}
+
+.project-detail-modal.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.project-detail-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(1, 18, 16, 0.85);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.project-detail-container {
+    position: relative;
+    width: 90%;
+    max-width: 1000px; /* Increased max-width to allow a larger image */
+    max-height: 90vh;
+    background: rgba(4, 25, 23, 0.6);
+    border: 1px solid rgba(111, 215, 192, 0.15);
+    border-radius: 8px; /* Lesser circular edge */
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    z-index: 10;
+    transform: translateY(30px);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.project-detail-modal.active .project-detail-container {
+    transform: translateY(0);
+}
+
+.project-detail-close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: none;
+    border: none;
+    color: var(--text-light);
+    font-size: 2rem;
+    cursor: pointer;
+    z-index: 20;
+    transition: color 0.3s ease;
+}
+
+.project-detail-close:hover {
+    color: var(--accent-cyan);
+}
+
+.project-detail-content {
+    display: flex;
+    flex-direction: row;
+    gap: 24px;
+    padding: 20px;
+    align-items: center;
+}
+
+.project-detail-image-wrapper {
+    position: relative;
+    flex: 65; /* 65% of the column space */
+    border-radius: 6px; /* Lesser circular edge */
+    overflow: hidden;
+    background: rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 320px;
+    max-height: 78vh;
+}
+
+.project-detail-image-wrapper img {
+    max-width: 100%;
+    max-height: 74vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 6px;
+    display: block;
+}
+
+.project-card-image {
+    cursor: pointer;
+}
+
+/* Slideshow navigation within the project detail modal */
+.project-detail-prev,
+.project-detail-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #ffffff;
+    border: 1px solid #ffffff;
+    color: #011412;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    font-size: 1.3rem;
+    font-weight: bold;
+    cursor: pointer;
+    display: none; /* Hidden by default */
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    z-index: 10;
+    outline: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.project-detail-modal.has-slideshow .project-detail-prev,
+.project-detail-modal.has-slideshow .project-detail-next {
+    display: flex;
+}
+
+.project-detail-prev {
+    left: 15px;
+}
+
+.project-detail-next {
+    right: 15px;
+}
+
+.project-detail-prev:hover,
+.project-detail-next:hover {
+    background: var(--accent-cyan);
+    color: #011412;
+    border-color: var(--accent-cyan);
+    box-shadow: 0 0 15px rgba(111, 215, 192, 0.6);
+    transform: translateY(-50%) scale(1.08);
+}
+
+.project-detail-info {
+    flex: 35; /* 35% of the column space */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.project-detail-info h3 {
+    font-size: 2rem;
+    color: var(--text-light);
+    margin-bottom: 10px;
+    font-family: 'Syne', sans-serif;
+}
+
+.project-detail-info p {
+    color: var(--text-gray);
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.project-detail-info .project-tech-tags {
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+@media (max-width: 768px) {
+    .project-detail-content {
+        flex-direction: column;
+        padding: 25px;
     }
 }

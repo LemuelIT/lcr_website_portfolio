@@ -18,14 +18,30 @@
     <!-- Custom CSS -->
     <link rel="stylesheet" href="style.css?v=15">
     <style>
+        html,
         body {
             background-color: #042420;
             color: #ffffff;
+            overflow-x: hidden;
+            max-width: 100%;
+            width: 100%;
         }
 
         .projects-page-wrapper {
             padding-top: 130px;
             padding-bottom: 100px;
+            overflow-x: hidden;
+            max-width: 100%;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+
+        .projects-page-wrapper .content {
+            max-width: 1240px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 0 24px;
         }
 
         .category-row-group {
@@ -110,7 +126,7 @@
     </header>
 
     <!-- Main Content Page -->
-    <main class="projects-page-wrapper scene section-bubble2" style="min-height: 100vh;">
+    <main class="projects-page-wrapper" style="min-height: 100vh;">
         <div class="content">
 
             <!-- Page Title Header -->
@@ -121,13 +137,13 @@
                 </p>
             </div>
 
-            <!-- ROW 1: Mobile Applications -->
+            <!-- ROW 1: Software Systems & Applications (Desktop, Mobile & Web) -->
             <div class="category-row-group fade-up">
                 <div class="category-row-title-bar">
                     <h2 class="category-row-heading">
-                        <i class="fa-solid fa-mobile-screen-button"></i> Mobile & Self-Care Applications
+                        <i class="fa-solid fa-laptop-code"></i> Software Systems & Applications
                     </h2>
-                    <span class="category-row-count">Mobile Apps</span>
+                    <span class="category-row-count">3 Applications</span>
                 </div>
 
                 <div class="projects-grid-showcase">
@@ -143,7 +159,7 @@
                                 </div>
                                 <div class="project-title-group">
                                     <h3 class="project-card-title">GlowMax App</h3>
-                                    <p class="project-card-subtitle">Mobile self-care application</p>
+                                    <p class="project-card-subtitle">An Android application for self-care guides and challenges.</p>
                                 </div>
                             </div>
                             <div class="project-tech-tags">
@@ -162,19 +178,7 @@
                             </div>
                         </div>
                     </div>
-                </div>
-            </div>
 
-            <!-- ROW 2: Web Systems -->
-            <div class="category-row-group fade-up">
-                <div class="category-row-title-bar">
-                    <h2 class="category-row-heading">
-                        <i class="fa-solid fa-shield-halved"></i> Web Systems & Management Portals
-                    </h2>
-                    <span class="category-row-count">Web Systems</span>
-                </div>
-
-                <div class="projects-grid-showcase">
                     <!-- PPJO GCTA System Card -->
                     <div class="project-showcase-card" style="display: flex;">
                         <div class="project-card-image">
@@ -206,19 +210,7 @@
                             </div>
                         </div>
                     </div>
-                </div>
-            </div>
 
-            <!-- ROW 3: Desktop Applications -->
-            <div class="category-row-group fade-up">
-                <div class="category-row-title-bar">
-                    <h2 class="category-row-heading">
-                        <i class="fa-solid fa-clapperboard"></i> Desktop Applications & Offline Utilities
-                    </h2>
-                    <span class="category-row-count">Desktop Apps</span>
-                </div>
-
-                <div class="projects-grid-showcase">
                     <!-- ReList App Card -->
                     <div class="project-showcase-card" style="display: flex;">
                         <div class="project-card-image">
@@ -251,13 +243,13 @@
                 </div>
             </div>
 
-            <!-- ROW 4: Video Showcases -->
+            <!-- ROW 2: Video Demonstrations & Media Productions -->
             <div class="category-row-group fade-up">
                 <div class="category-row-title-bar">
                     <h2 class="category-row-heading">
-                        <i class="fa-solid fa-video"></i> Video Demonstrations & Production Walkthroughs
+                        <i class="fa-solid fa-film"></i> Video Demonstrations & Productions
                     </h2>
-                    <span class="category-row-count">Video Showcases</span>
+                    <span class="category-row-count">2 Video Showcases</span>
                 </div>
 
                 <div class="projects-grid-showcase">
@@ -280,20 +272,12 @@
                                 </div>
                             </div>
                             <div class="project-card-description" style="font-size: 0.88rem; color: #a3c9c1; line-height: 1.5; margin: 4px 0 0 0;">
-                                A college music video production for Ben&Ben's “Pagtingin”, focused on visual storytelling, direction, videography, and post-production.
+                                A college music video project created for a production course, combining direction, scriptwriting, videography, and video editing into a cohesive visual storytelling piece for the song “Pagtingin” by Ben&Ben.
                             </div>
-                            <div class="project-tech-tags">
-                                <span>Direction</span>
-                                <span class="dot-separator">•</span>
-                                <span>Scriptwriting</span>
-                                <span class="dot-separator">•</span>
-                                <span>Videography</span>
-                                <span class="dot-separator">•</span>
-                                <span>Video Editing</span>
-                            </div>
+
                             <div class="project-card-footer">
                                 <a href="https://youtu.be/8Vbzzq9I0CQ?si=nbIVxVxd_NWQiK2X" target="_blank" class="view-project-link">
-                                    <span>Watch on YouTube</span> <i class="fa-solid fa-arrow-right"></i>
+                                    <span>Watch on YouTube</span>
                                 </a>
                             </div>
                         </div>
@@ -317,16 +301,13 @@
                                     <p class="project-card-subtitle">J.C.S.G.O Christian Academy Music Video</p>
                                 </div>
                             </div>
-                            <div class="project-tech-tags">
-                                <span>Video Production</span>
-                                <span class="dot-separator">•</span>
-                                <span>Visual Compilation</span>
-                                <span class="dot-separator">•</span>
-                                <span>Audio Sync</span>
+                            <div class="project-card-description" style="font-size: 0.88rem; color: #a3c9c1; line-height: 1.5; margin: 4px 0 0 0;">
+                                A music-driven event video created for JCA, combining provided photographs and video footage into a cohesive visual presentation for the church's event.
                             </div>
+
                             <div class="project-card-footer">
                                 <a href="https://youtu.be/YvIVG9F0iT8" target="_blank" class="view-project-link">
-                                    <span>Watch on YouTube</span> <i class="fa-solid fa-arrow-right"></i>
+                                    <span>Watch on YouTube</span>
                                 </a>
                             </div>
                         </div>
@@ -334,13 +315,115 @@
                 </div>
             </div>
 
-            <!-- ROW 5: Graphic Designs & Visual Assets -->
+            <!-- ROW 3: UI & UX Design Showcases -->
+            <div class="category-row-group fade-up">
+                <div class="category-row-title-bar">
+                    <h2 class="category-row-heading">
+                        <i class="fa-solid fa-palette"></i> UI & UX Design Showcases
+                    </h2>
+                    <span class="category-row-count">3 UI/UX Concepts</span>
+                </div>
+
+                <div class="projects-grid-showcase">
+                    <!-- GlowMax UI/UX Card -->
+                    <div class="project-showcase-card" style="display: flex;">
+                        <div class="project-card-image">
+                            <img src="assets/images/glomaxpi.png" alt="GlowMax UI Design" />
+                        </div>
+                        <div class="project-card-content">
+                            <div class="project-info-header">
+                                <div class="project-type-icon">
+                                    <i class="fa-solid fa-mobile-screen-button"></i>
+                                </div>
+                                <div class="project-title-group">
+                                    <h3 class="project-card-title">GlowMax App UI</h3>
+                                    <p class="project-card-subtitle">Mobile self-care app interface & wireframes</p>
+                                </div>
+                            </div>
+                            <div class="project-tech-tags">
+                                <span>Figma</span>
+                                <span class="dot-separator">•</span>
+                                <span>UI/UX Design</span>
+                                <span class="dot-separator">•</span>
+                                <span>Mobile UI</span>
+                            </div>
+                            <div class="project-card-footer">
+                                <a href="assets/images/glomaxpi.png" target="_blank" class="view-project-link">
+                                    <span>View Design</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PPJO GCTA UI/UX Card -->
+                    <div class="project-showcase-card" style="display: flex;">
+                        <div class="project-card-image">
+                            <img src="assets/images/ppjoapp.png" alt="PPJO GCTA Dashboard Design" />
+                        </div>
+                        <div class="project-card-content">
+                            <div class="project-info-header">
+                                <div class="project-type-icon">
+                                    <i class="fa-solid fa-table-columns"></i>
+                                </div>
+                                <div class="project-title-group">
+                                    <h3 class="project-card-title">PPJO GCTA Dashboard</h3>
+                                    <p class="project-card-subtitle">Jail management portal & calculation layout</p>
+                                </div>
+                            </div>
+                            <div class="project-tech-tags">
+                                <span>Figma</span>
+                                <span class="dot-separator">•</span>
+                                <span>UI/UX Design</span>
+                                <span class="dot-separator">•</span>
+                                <span>Dashboard</span>
+                            </div>
+                            <div class="project-card-footer">
+                                <a href="assets/images/ppjoapp.png" target="_blank" class="view-project-link">
+                                    <span>View Design</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ReList UI/UX Card -->
+                    <div class="project-showcase-card" style="display: flex;">
+                        <div class="project-card-image">
+                            <img src="assets/images/relistapppic.png" alt="ReList UI Design" />
+                        </div>
+                        <div class="project-card-content">
+                            <div class="project-info-header">
+                                <div class="project-type-icon">
+                                    <i class="fa-solid fa-clapperboard"></i>
+                                </div>
+                                <div class="project-title-group">
+                                    <h3 class="project-card-title">ReList Watchlist UI</h3>
+                                    <p class="project-card-subtitle">Offline watchlist tracker interface & user flow</p>
+                                </div>
+                            </div>
+                            <div class="project-tech-tags">
+                                <span>Figma</span>
+                                <span class="dot-separator">•</span>
+                                <span>UI/UX Design</span>
+                                <span class="dot-separator">•</span>
+                                <span>Web UI</span>
+                            </div>
+                            <div class="project-card-footer">
+                                <a href="assets/images/relistapppic.png" target="_blank" class="view-project-link">
+                                    <span>View Design</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ROW 4: Graphic Designs & Visual Assets -->
             <div class="category-row-group fade-up">
                 <div class="category-row-title-bar">
                     <h2 class="category-row-heading">
                         <i class="fa-solid fa-compass-drafting"></i> Graphic Designs & Visual Assets
                     </h2>
-                    <span class="category-row-count">Graphic Designs</span>
+                    <span class="category-row-count">Graphic Design</span>
                 </div>
 
                 <div class="projects-grid-showcase">
@@ -368,62 +451,8 @@
                             </div>
                             <div class="project-card-footer">
                                 <a href="assets/images/JCSGO%20Event%20poster%20Graphic%20Design.png" target="_blank" class="view-project-link">
-                                    <span>View Design</span> <i class="fa-solid fa-arrow-right"></i>
+                                    <span>View Design</span>
                                 </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- UI/UX Designs Slideshow Card -->
-                    <div class="project-showcase-card" style="display: flex;">
-                        <div class="project-card-image slideshow-container">
-                            <div class="slide active">
-                                <a href="assets/images/glomaxpi.png" target="_blank">
-                                    <img src="assets/images/glomaxpi.png" alt="GlowMax UI Design" />
-                                </a>
-                                <div class="slide-caption">GlowMax App UI</div>
-                            </div>
-                            <div class="slide">
-                                <a href="assets/images/ppjoapp.png" target="_blank">
-                                    <img src="assets/images/ppjoapp.png" alt="PPJO GCTA Dashboard Design" />
-                                </a>
-                                <div class="slide-caption">PPJO GCTA Dashboard</div>
-                            </div>
-                            <div class="slide">
-                                <a href="assets/images/relistapppic.png" target="_blank">
-                                    <img src="assets/images/relistapppic.png" alt="ReList UI Design" />
-                                </a>
-                                <div class="slide-caption">ReList Watchlist UI</div>
-                            </div>
-                            <!-- Slideshow Controls -->
-                            <button class="slide-prev" aria-label="Previous slide">&#10094;</button>
-                            <button class="slide-next" aria-label="Next slide">&#10095;</button>
-                            <!-- Dots Indicators -->
-                            <div class="slideshow-dots">
-                                <span class="dot active"></span>
-                                <span class="dot"></span>
-                                <span class="dot"></span>
-                            </div>
-                        </div>
-                        <div class="project-card-content">
-                            <div class="project-info-header">
-                                <div class="project-type-icon">
-                                    <i class="fa-solid fa-palette"></i>
-                                </div>
-                                <div class="project-title-group">
-                                    <h3 class="project-card-title">UI & UX Designs</h3>
-                                    <p class="project-card-subtitle">Interface designs for mobile & desktop apps</p>
-                                </div>
-                            </div>
-                            <div class="project-tech-tags">
-                                <span>Figma</span>
-                                <span class="dot-separator">•</span>
-                                <span>UI/UX Design</span>
-                                <span class="dot-separator">•</span>
-                                <span>Wireframing</span>
-                            </div>
-                            <div class="project-card-footer">
-                                <span style="font-size: 0.85rem; color: #7eb8ad; font-weight: 600;">Cycle slides to view designs</span>
                             </div>
                         </div>
                     </div>
@@ -460,6 +489,29 @@
             <button class="lightbox-close-btn" aria-label="Close modal">&times;</button>
             <div class="lightbox-body">
                 <!-- Content injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Project Detail Modal Popup -->
+    <div id="project-detail-modal" class="project-detail-modal">
+        <div class="project-detail-overlay"></div>
+        <div class="project-detail-container glass-card">
+            <button class="project-detail-close" aria-label="Close modal">&times;</button>
+            <div class="project-detail-content">
+                <div class="project-detail-image-wrapper">
+                    <button class="project-detail-prev" aria-label="Previous slide">&#10094;</button>
+                    <img id="project-detail-img" src="" alt="Project Image" />
+                    <button class="project-detail-next" aria-label="Next slide">&#10095;</button>
+                </div>
+                <div class="project-detail-info">
+                    <h3 id="project-detail-title"></h3>
+                    <p id="project-detail-desc"></p>
+                    <div id="project-detail-tags" class="project-tech-tags"></div>
+                    <a id="project-detail-link" href="#" target="_blank" class="view-project-link" style="margin-top: 20px;">
+                        <span>View on GitHub</span>
+                    </a>
+                </div>
             </div>
         </div>
     </div>

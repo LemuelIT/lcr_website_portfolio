@@ -461,6 +461,35 @@ document.addEventListener("DOMContentLoaded", () => {
         const closeBtn = modal.querySelector(".lightbox-close-btn");
         const overlay = modal.querySelector(".lightbox-overlay");
 
+        const videoData = {
+            "8Vbzzq9I0CQ": {
+                title: "PAGTINGIN — Music Video",
+                desc1: "A college music video project created as part of our production course.",
+                rolesIntro: "I was responsible for multiple parts of the production, including:",
+                roles: [
+                    "Direction",
+                    "Scriptwriting",
+                    "Videography",
+                    "Video Editing"
+                ],
+                desc2: "This project gave me hands-on experience in visual storytelling, directing, cinematography, and post-production.",
+                youtubeUrl: "https://youtu.be/8Vbzzq9I0CQ?si=nbIVxVxd_NWQiK2X"
+            },
+            "YvIVG9F0iT8": {
+                title: "JCA — Watchman Arise",
+                desc1: "I was commissioned to edit the provided raw materials and shape them into a music video-style presentation synchronized with the selected music.",
+                rolesIntro: "My Role:",
+                roles: [
+                    "Video Editor",
+                    "Visual Compilation & Sequencing",
+                    "Music Synchronization"
+                ],
+                client: "J.C.S.G.O Christian Academy (JCA)",
+                music: "“Watchman Arise, Malanangin, Magbantay” — JCSGO",
+                youtubeUrl: "https://youtu.be/YvIVG9F0iT8"
+            }
+        };
+
         const openLightbox = (type, source, altText = "") => {
             modalBody.innerHTML = "";
             
@@ -470,15 +499,68 @@ document.addEventListener("DOMContentLoaded", () => {
                 imgContainer.innerHTML = `<img src="${source}" alt="${altText}" />`;
                 modalBody.appendChild(imgContainer);
             } else if (type === "video") {
-                const videoContainer = document.createElement("div");
-                videoContainer.className = "lightbox-video-container";
-                const embedUrl = source.includes("?") ? `${source}&autoplay=1` : `${source}?autoplay=1`;
-                videoContainer.innerHTML = `
-                    <iframe src="${embedUrl}" title="YouTube video player" frameborder="0" 
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-                            allowfullscreen></iframe>
+                const embedUrl = source.includes("?") 
+                    ? `${source}&autoplay=1&vq=hd1080&hd=1&rel=0` 
+                    : `${source}?autoplay=1&vq=hd1080&hd=1&rel=0`;
+                
+                let matchedVideo = null;
+                if (source.includes("8Vbzzq9I0CQ")) {
+                    matchedVideo = videoData["8Vbzzq9I0CQ"];
+                } else if (source.includes("YvIVG9F0iT8")) {
+                    matchedVideo = videoData["YvIVG9F0iT8"];
+                }
+
+                let infoHtml = "";
+                if (matchedVideo) {
+                    let rolesHtml = "";
+                    if (matchedVideo.roles && matchedVideo.roles.length > 0) {
+                        rolesHtml = `
+                            <div class="video-modal-section">
+                                <p class="video-modal-subtitle">${matchedVideo.rolesIntro}</p>
+                                <ul class="video-modal-list">
+                                    ${matchedVideo.roles.map(r => `<li>${r}</li>`).join("")}
+                                </ul>
+                            </div>
+                        `;
+                    }
+                    
+                    let metaHtml = "";
+                    if (matchedVideo.client || matchedVideo.music) {
+                        metaHtml = `
+                            <div class="video-modal-meta">
+                                ${matchedVideo.client ? `<p><strong>Client:</strong> ${matchedVideo.client}</p>` : ""}
+                                ${matchedVideo.music ? `<p><strong>Music:</strong> ${matchedVideo.music}</p>` : ""}
+                            </div>
+                        `;
+                    }
+                    
+                    infoHtml = `
+                        <div class="lightbox-video-info">
+                            <h3 class="video-modal-title">${matchedVideo.title}</h3>
+                            ${matchedVideo.desc1 ? `<p class="video-modal-desc">${matchedVideo.desc1}</p>` : ""}
+                            ${rolesHtml}
+                            ${matchedVideo.desc2 ? `<p class="video-modal-desc">${matchedVideo.desc2}</p>` : ""}
+                            ${metaHtml}
+                            ${matchedVideo.youtubeUrl ? `
+                                <a href="${matchedVideo.youtubeUrl}" target="_blank" class="view-project-link" style="margin-top: 10px;">
+                                    <span>Watch on YouTube</span> <i class="fa-brands fa-youtube"></i>
+                                </a>
+                            ` : ""}
+                        </div>
+                    `;
+                }
+
+                const videoWrapper = document.createElement("div");
+                videoWrapper.className = "lightbox-video-wrapper";
+                videoWrapper.innerHTML = `
+                    <div class="lightbox-video-container">
+                        <iframe src="${embedUrl}" title="YouTube video player" frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                                allowfullscreen></iframe>
+                    </div>
+                    ${infoHtml}
                 `;
-                modalBody.appendChild(videoContainer);
+                modalBody.appendChild(videoWrapper);
             }
 
             modal.classList.add("active");
@@ -501,40 +583,242 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
 
-        // Trigger binding for video card covers (works on both home and subpage)
-        const videoCovers = document.querySelectorAll(".project-card-video-cover");
-        videoCovers.forEach(cover => {
-            cover.addEventListener("click", (e) => {
-                const videoUrl = cover.getAttribute("data-video-url");
-                openLightbox("video", videoUrl);
-            });
-        });
-
-        // Trigger binding for JCSGO Event Poster image click
-        const posterCard = document.querySelector(".project-showcase-card[data-category='design']");
-        if (posterCard) {
-            const posterImg = posterCard.querySelector(".project-card-image img");
-            if (posterImg && !posterImg.closest(".slideshow-container")) {
-                posterImg.style.cursor = "pointer";
-                posterImg.addEventListener("click", () => {
-                    const src = posterImg.getAttribute("src");
-                    const alt = posterImg.getAttribute("alt") || "Design Asset";
-                    openLightbox("image", src, alt);
-                });
-            }
-        }
-
-        // Trigger binding for UI/UX slideshow slide link clicks
-        const slideLinks = document.querySelectorAll(".slideshow-container .slide a");
-        slideLinks.forEach(link => {
-            link.addEventListener("click", (e) => {
+        // Trigger binding for video card covers and watch links (works on both home and subpage)
+        const videoCards = document.querySelectorAll(".project-showcase-card.video-card");
+        videoCards.forEach(card => {
+            const cover = card.querySelector(".project-card-video-cover");
+            const link = card.querySelector(".view-project-link");
+            
+            const handleVideoOpen = (e) => {
                 e.preventDefault();
-                const src = link.getAttribute("href");
-                const img = link.querySelector("img");
-                const alt = img ? img.getAttribute("alt") : "UI/UX Design Detail";
-                openLightbox("image", src, alt);
-            });
+                const videoUrl = cover ? cover.getAttribute("data-video-url") : "";
+                if (videoUrl) openLightbox("video", videoUrl);
+            };
+
+            if (cover) cover.addEventListener("click", handleVideoOpen);
+            if (link) link.addEventListener("click", handleVideoOpen);
         });
     };
     initLightboxModal();
+
+    // 11. Project Detail Modal Feature (Unified for Software & Designs)
+    const initProjectDetailModal = () => {
+        const modal = document.getElementById("project-detail-modal");
+        if (!modal) return;
+
+        const overlay = modal.querySelector(".project-detail-overlay");
+        const closeBtn = modal.querySelector(".project-detail-close");
+        const prevBtn = modal.querySelector(".project-detail-prev");
+        const nextBtn = modal.querySelector(".project-detail-next");
+        const modalImg = document.getElementById("project-detail-img");
+        const modalTitle = document.getElementById("project-detail-title");
+        const modalDesc = document.getElementById("project-detail-desc");
+        const modalTags = document.getElementById("project-detail-tags");
+        const modalLink = document.getElementById("project-detail-link");
+
+        let slideshowImages = [];
+        let currentSlideshowIndex = 0;
+        let slideshowTimer = null;
+
+        const startSlideshowTimer = () => {
+            clearInterval(slideshowTimer);
+            slideshowTimer = setInterval(() => {
+                navigateSlideshow(1);
+            }, 5000);
+        };
+
+        const navigateSlideshow = (direction) => {
+            if (slideshowImages.length === 0) return;
+            let newIndex = currentSlideshowIndex + direction;
+            if (newIndex >= slideshowImages.length) newIndex = 0;
+            else if (newIndex < 0) newIndex = slideshowImages.length - 1;
+
+            currentSlideshowIndex = newIndex;
+            const activeSlide = slideshowImages[currentSlideshowIndex];
+            modalImg.src = activeSlide.src;
+            modalImg.alt = activeSlide.alt;
+            modalDesc.textContent = activeSlide.title || "";
+            
+            if (activeSlide.src) {
+                modalLink.setAttribute("href", activeSlide.src);
+                modalLink.innerHTML = '<span>Open Full Image</span> <i class="fa-solid fa-arrow-up-right-from-square"></i>';
+                modalLink.style.display = "inline-flex";
+            }
+            
+            startSlideshowTimer();
+        };
+
+        const openSlideshowModal = (slides, initialIndex, titleText, techTagsHtml) => {
+            slideshowImages = slides;
+            currentSlideshowIndex = initialIndex;
+            modal.classList.add("has-slideshow");
+
+            modalTitle.textContent = titleText;
+            modalTags.innerHTML = techTagsHtml;
+
+            const activeSlide = slideshowImages[currentSlideshowIndex];
+            modalImg.src = activeSlide.src;
+            modalImg.alt = activeSlide.alt;
+            modalDesc.textContent = activeSlide.title || "";
+
+            if (activeSlide.src) {
+                modalLink.setAttribute("href", activeSlide.src);
+                modalLink.innerHTML = '<span>Open Full Image</span> <i class="fa-solid fa-arrow-up-right-from-square"></i>';
+                modalLink.style.display = "inline-flex";
+            } else {
+                modalLink.style.display = "none";
+            }
+
+            modal.classList.add("active");
+            document.body.style.overflow = "hidden";
+            startSlideshowTimer();
+        };
+
+        const openStaticModal = (title, desc, imgSrc, imgAlt, techTagsHtml, linkHref) => {
+            modal.classList.remove("has-slideshow");
+            slideshowImages = [];
+            clearInterval(slideshowTimer);
+
+            modalTitle.textContent = title;
+            modalDesc.textContent = desc;
+            modalImg.src = imgSrc;
+            modalImg.alt = imgAlt;
+            modalTags.innerHTML = techTagsHtml;
+            
+            if (linkHref && linkHref.trim() !== "" && linkHref !== "#") {
+                modalLink.setAttribute("href", linkHref);
+                if (linkHref.includes("github.com")) {
+                    modalLink.innerHTML = '<span>View on GitHub</span> <i class="fa-brands fa-github"></i>';
+                } else if (linkHref.includes(".png") || linkHref.includes(".jpg") || linkHref.includes(".webp") || linkHref.includes("assets")) {
+                    modalLink.innerHTML = '<span>Open Full Image</span> <i class="fa-solid fa-arrow-up-right-from-square"></i>';
+                } else {
+                    modalLink.innerHTML = '<span>View Project</span> <i class="fa-solid fa-arrow-up-right-from-square"></i>';
+                }
+                modalLink.style.display = "inline-flex";
+            } else {
+                modalLink.style.display = "none";
+            }
+
+            modal.classList.add("active");
+            document.body.style.overflow = "hidden";
+        };
+
+        const closeModal = () => {
+            modal.classList.remove("active");
+            modal.classList.remove("has-slideshow");
+            clearInterval(slideshowTimer);
+            slideshowImages = [];
+            document.body.style.overflow = "";
+            setTimeout(() => {
+                modalImg.src = "";
+            }, 300);
+        };
+
+        // Handle all non-video project showcase cards (both image clicks and footer link clicks)
+        const showcaseCards = document.querySelectorAll(".project-showcase-card:not(.video-card)");
+        showcaseCards.forEach(card => {
+            const isSlideshow = card.querySelector(".slideshow-container");
+            
+            if (isSlideshow) {
+                // UI/UX designs slideshow card
+                const slideLinks = card.querySelectorAll(".slide a");
+                slideLinks.forEach((link, index) => {
+                    link.addEventListener("click", (e) => {
+                        e.preventDefault();
+                        const titleEl = card.querySelector(".project-card-title");
+                        const tagsEl = card.querySelector(".project-tech-tags");
+                        const allSlides = Array.from(card.querySelectorAll(".slide"));
+                        const slidesData = allSlides.map(slide => {
+                            const slideLink = slide.querySelector("a");
+                            const slideImg = slide.querySelector("img");
+                            const captionEl = slide.querySelector(".slide-caption");
+                            return {
+                                src: slideLink ? slideLink.getAttribute("href") : (slideImg ? slideImg.getAttribute("src") : ""),
+                                alt: slideImg ? (slideImg.getAttribute("alt") || "Design Detail") : "Design Detail",
+                                title: captionEl ? captionEl.textContent : (slideImg ? slideImg.getAttribute("alt") : "")
+                            };
+                        });
+
+                        openSlideshowModal(
+                            slidesData,
+                            index,
+                            titleEl ? titleEl.textContent : "UI & UX Designs",
+                            tagsEl ? tagsEl.innerHTML : ""
+                        );
+                    });
+                });
+            } else {
+                // Static software & design cards (Poster, GlowMax, PPJO, ReList)
+                const cardImage = card.querySelector(".project-card-image");
+                const cardLink = card.querySelector(".view-project-link");
+
+                const handleCardOpen = (e) => {
+                    e.preventDefault();
+                    const titleEl = card.querySelector(".project-card-title");
+                    const subtitleEl = card.querySelector(".project-card-subtitle");
+                    const imgEl = card.querySelector(".project-card-image img");
+                    const tagsEl = card.querySelector(".project-tech-tags");
+                    const linkEl = card.querySelector(".view-project-link");
+                    const originalHref = linkEl ? linkEl.getAttribute("href") : "";
+
+                    openStaticModal(
+                        titleEl ? titleEl.textContent : "",
+                        subtitleEl ? subtitleEl.textContent : "",
+                        imgEl ? imgEl.getAttribute("src") : "",
+                        imgEl ? imgEl.getAttribute("alt") : "",
+                        tagsEl ? tagsEl.innerHTML : "",
+                        originalHref
+                    );
+                };
+
+                if (cardImage) cardImage.addEventListener("click", handleCardOpen);
+                if (cardLink) cardLink.addEventListener("click", handleCardOpen);
+            }
+        });
+
+        if (prevBtn) {
+            prevBtn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                navigateSlideshow(-1);
+            });
+        }
+        if (nextBtn) {
+            nextBtn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                navigateSlideshow(1);
+            });
+        }
+
+        const imageWrapper = modal.querySelector(".project-detail-image-wrapper");
+        if (imageWrapper) {
+            imageWrapper.addEventListener("mouseenter", () => {
+                if (modal.classList.contains("has-slideshow")) {
+                    clearInterval(slideshowTimer);
+                }
+            });
+            imageWrapper.addEventListener("mouseleave", () => {
+                if (modal.classList.contains("has-slideshow")) {
+                    startSlideshowTimer();
+                }
+            });
+        }
+
+        closeBtn.addEventListener("click", closeModal);
+        overlay.addEventListener("click", closeModal);
+        
+        document.addEventListener("keydown", (e) => {
+            if (modal.classList.contains("active")) {
+                if (e.key === "Escape") {
+                    closeModal();
+                } else if (modal.classList.contains("has-slideshow")) {
+                    if (e.key === "ArrowLeft") {
+                        navigateSlideshow(-1);
+                    } else if (e.key === "ArrowRight") {
+                        navigateSlideshow(1);
+                    }
+                }
+            }
+        });
+    };
+    initProjectDetailModal();
 });
