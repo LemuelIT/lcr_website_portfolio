@@ -487,6 +487,20 @@ document.addEventListener("DOMContentLoaded", () => {
                 client: "J.C.S.G.O Christian Academy (JCA)",
                 music: "“Watchman Arise, Malanangin, Magbantay” — JCSGO",
                 youtubeUrl: "https://youtu.be/YvIVG9F0iT8"
+            },
+            "1C2w3ptVZuU": {
+                title: "Zeus Apparel — Retail Store Design",
+                desc1: "The project includes the planning and layout of the apparel store, three clothing display models, and a 3D walkthrough showcasing the final design.",
+                rolesIntro: "My Roles",
+                roles: [
+                    "Floor Plan Design",
+                    "3D Modeling & Store Design",
+                    "Interior Layout & Visualization",
+                    "Walkthrough Video Editing"
+                ],
+                project: "Zeus Apparel — Apparel Retail Store Design",
+                software: "SketchUp",
+                youtubeUrl: "https://youtu.be/1C2w3ptVZuU"
             }
         };
 
@@ -504,10 +518,11 @@ document.addEventListener("DOMContentLoaded", () => {
                     : `${source}?autoplay=1&vq=hd1080&hd=1&rel=0`;
                 
                 let matchedVideo = null;
-                if (source.includes("8Vbzzq9I0CQ")) {
-                    matchedVideo = videoData["8Vbzzq9I0CQ"];
-                } else if (source.includes("YvIVG9F0iT8")) {
-                    matchedVideo = videoData["YvIVG9F0iT8"];
+                for (const [key, data] of Object.entries(videoData)) {
+                    if (source.includes(key)) {
+                        matchedVideo = data;
+                        break;
+                    }
                 }
 
                 let infoHtml = "";
@@ -525,10 +540,12 @@ document.addEventListener("DOMContentLoaded", () => {
                     }
                     
                     let metaHtml = "";
-                    if (matchedVideo.client || matchedVideo.music) {
+                    if (matchedVideo.project || matchedVideo.client || matchedVideo.software || matchedVideo.music) {
                         metaHtml = `
                             <div class="video-modal-meta">
+                                ${matchedVideo.project ? `<p><strong>Project:</strong> ${matchedVideo.project}</p>` : ""}
                                 ${matchedVideo.client ? `<p><strong>Client:</strong> ${matchedVideo.client}</p>` : ""}
+                                ${matchedVideo.software ? `<p><strong>Software:</strong> ${matchedVideo.software}</p>` : ""}
                                 ${matchedVideo.music ? `<p><strong>Music:</strong> ${matchedVideo.music}</p>` : ""}
                             </div>
                         `;
